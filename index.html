@@ -1,0 +1,1690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>CareerAI — Intelligent Career Advisor By M.Adeeb Ali Full Stack Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+  --bg:#080b16;
+  --panel:#101525;
+  --panel2:#151c30;
+  --border:rgba(255,255,255,.09);
+  --text:#f4f6ff;
+  --muted:#8993ad;
+  --primary:#8b5cf6;
+  --cyan:#22d3ee;
+  --green:#34d399;
+  --pink:#f472b6;
+  --radius:18px;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible {
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+
+.background {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.orb {
+  position:absolute;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.15;
+  animation:float 12s ease-in-out infinite alternate;
+}
+
+.orb.one {background:#7c3aed;top:-180px;left:15%}
+.orb.two {background:#0891b2;bottom:-180px;right:5%;animation-delay:-5s}
+
+@keyframes float {
+  from {transform:translate(0,0) scale(1)}
+  to {transform:translate(80px,50px) scale(1.2)}
+}
+
+.app {display:flex;min-height:100vh}
+
+.sidebar {
+  width:255px;
+  flex-shrink:0;
+  background:rgba(12,16,30,.88);
+  border-right:1px solid var(--border);
+  padding:26px 17px;
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:10;
+  backdrop-filter:blur(25px);
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:5px 9px 35px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:22px;
+  font-weight:700;
+}
+
+.logo-icon {
+  width:39px;height:39px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  color:white;
+  background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+  box-shadow:0 5px 25px #8b5cf655;
+}
+
+.logo span {color:#a78bfa}
+
+.nav-label {
+  color:#66708b;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+  padding:0 12px 12px;
+}
+
+.nav {display:grid;gap:7px}
+
+.nav button {
+  width:100%;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  padding:12px 13px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  border-radius:12px;
+  text-align:left;
+  font-size:13px;
+  transition:.25s;
+}
+
+.nav button:hover,.nav button.active {
+  background:linear-gradient(100deg,#8b5cf622,#06b6d411);
+  border-color:#8b5cf633;
+  color:white;
+}
+
+.nav button.active {box-shadow:inset 3px 0 #a78bfa}
+
+.sidebar-bottom {margin-top:auto}
+
+.profile-mini {
+  padding:15px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:15px;
+  display:flex;
+  gap:11px;
+  align-items:center;
+}
+
+.avatar {
+  width:36px;height:36px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#8b5cf6,#0891b2);
+  font-weight:800;
+}
+
+.profile-mini small {display:block;color:var(--muted);font-size:10px;margin-top:3px}
+
+.main {
+  width:calc(100% - 255px);
+  margin-left:255px;
+  padding:28px 4%;
+  max-width:1700px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:35px;
+}
+
+.mobile-logo {display:none}
+
+.top-right {display:flex;align-items:center;gap:12px}
+
+.status {
+  padding:8px 12px;
+  border-radius:30px;
+  background:#34d39912;
+  border:1px solid #34d39933;
+  color:var(--green);
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.status-dot {
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+}
+
+.icon-btn {
+  width:39px;height:39px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--panel);
+  color:white;
+  display:grid;
+  place-items:center;
+}
+
+.page {display:none;animation:appear .4s ease}
+.page.active {display:block}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.eyebrow {
+  color:#a78bfa;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+h1,h2,h3 {font-family:'Space Grotesk',sans-serif}
+h1 {font-size:clamp(29px,4vw,43px);line-height:1.2;letter-spacing:-1.5px}
+h1 span {
+  background:linear-gradient(90deg,#a78bfa,#22d3ee);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.heading {margin-bottom:27px}
+.heading p {color:var(--muted);font-size:13px;margin-top:10px;line-height:1.7}
+
+.hero {
+  padding:35px;
+  border-radius:24px;
+  border:1px solid #a78bfa35;
+  background:
+    radial-gradient(ellipse at 90% 10%,#8b5cf62a,transparent 45%),
+    linear-gradient(115deg,#15142b,#101a2b);
+  position:relative;
+  overflow:hidden;
+  margin-bottom:23px;
+}
+
+.hero:after {
+  content:"✦";
+  position:absolute;
+  right:9%;top:12%;
+  font-size:140px;
+  color:#ffffff09;
+  animation:spin 25s linear infinite;
+}
+
+@keyframes spin {to{transform:rotate(360deg)}}
+
+.hero-content {position:relative;z-index:1;max-width:650px}
+
+.hero p {color:#aab2c9;font-size:13px;line-height:1.8;margin:13px 0 23px}
+
+.btn {
+  border:0;
+  padding:12px 17px;
+  border-radius:11px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  font-size:12px;
+  font-weight:700;
+  transition:.25s;
+}
+
+.btn:hover {transform:translateY(-3px);filter:brightness(1.12)}
+
+.btn-primary {
+  color:white;
+  background:linear-gradient(110deg,#7c3aed,#0891b2);
+  box-shadow:0 7px 24px #8b5cf633;
+}
+
+.btn-secondary {background:#ffffff0d;color:white;border:1px solid var(--border)}
+.btn-danger {background:#ef44441a;color:#fca5a5;border:1px solid #ef444433}
+
+.grid {display:grid;gap:17px}
+.stats {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px}
+.stat {
+  padding:20px;
+  border-radius:var(--radius);
+  background:linear-gradient(140deg,#151c30,#101525);
+  border:1px solid var(--border);
+  transition:.3s;
+}
+.stat:hover {transform:translateY(-5px);border-color:#8b5cf655}
+.stat-icon {
+  width:39px;height:39px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  margin-bottom:18px;
+}
+.stat strong {font:700 27px 'Space Grotesk';display:block}
+.stat small {color:var(--muted);font-size:11px}
+.stat-label {color:#aab2c9;font-size:12px;margin-bottom:8px}
+
+.two-col {grid-template-columns:1.3fr .7fr}
+
+.panel {
+  background:linear-gradient(145deg,#151c30dd,#101525ee);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px;
+  min-width:0;
+}
+
+.panel-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.panel-head h3 {font-size:15px}
+.panel-head span {color:var(--muted);font-size:11px}
+
+.activity {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.activity:last-child {border:0}
+.activity-icon {
+  width:37px;height:37px;
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  background:#8b5cf622;
+  color:#c4b5fd;
+}
+.activity strong {font-size:12px;display:block}
+.activity small {font-size:10px;color:var(--muted)}
+
+.progress-track {
+  height:7px;
+  background:#ffffff0d;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress-fill {
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#8b5cf6,#22d3ee);
+  transition:width .7s ease;
+}
+
+.field {margin-bottom:19px}
+.field label {
+  display:block;
+  color:#d7dcef;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:9px;
+}
+
+.field input,.field select,.field textarea {
+  width:100%;
+  background:#0b1020;
+  color:white;
+  border:1px solid var(--border);
+  padding:13px 14px;
+  border-radius:11px;
+  outline:none;
+  font-size:12px;
+  transition:.2s;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus {border-color:#8b5cf6}
+.field select option {background:#101525}
+.field textarea {resize:vertical;min-height:85px}
+
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+
+.chips {display:flex;flex-wrap:wrap;gap:9px}
+
+.chip {
+  border:1px solid var(--border);
+  background:#ffffff06;
+  color:#aab2c9;
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:11px;
+  transition:.2s;
+}
+.chip:hover {border-color:#8b5cf6;color:white}
+.chip.selected {
+  background:#8b5cf628;
+  border-color:#a78bfa;
+  color:#ddd6fe;
+  box-shadow:0 0 13px #8b5cf622;
+}
+
+.section-gap {margin-top:25px}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+
+.career-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.career-card {
+  background:linear-gradient(145deg,#171e34,#101525);
+  border:1px solid var(--border);
+  padding:21px;
+  border-radius:17px;
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.career-card:hover {transform:translateY(-6px);border-color:#8b5cf666;box-shadow:0 15px 35px #0005}
+
+.career-icon {
+  width:45px;height:45px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  background:#8b5cf622;
+  margin-bottom:16px;
+}
+
+.career-card h3 {font-size:16px;margin-bottom:7px}
+.career-card p {font-size:11px;color:var(--muted);line-height:1.7;min-height:40px}
+
+.match {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:17px 0;
+}
+
+.match-number {font:700 25px 'Space Grotesk';color:#a78bfa}
+.match-info {flex:1}
+.match-info small {color:var(--muted);font-size:10px;display:block;margin-bottom:7px}
+
+.card-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:14px;
+  border-top:1px solid var(--border);
+  gap:8px;
+}
+
+.card-footer span {color:var(--muted);font-size:10px}
+.text-btn {background:none;border:0;color:#a78bfa;font-size:11px;font-weight:700}
+
+.empty {
+  text-align:center;
+  padding:55px 15px;
+  border:1px dashed #ffffff22;
+  border-radius:16px;
+  color:var(--muted);
+}
+.empty i {margin-bottom:13px}
+.empty h3 {color:white;margin-bottom:8px;font-size:17px}
+.empty p {font-size:12px;line-height:1.7}
+
+.result-banner {
+  padding:23px;
+  border:1px solid #8b5cf644;
+  border-radius:17px;
+  background:linear-gradient(110deg,#8b5cf622,#06b6d411);
+  margin-bottom:22px;
+}
+
+.result-banner h2 {font-size:21px;margin-bottom:8px}
+.result-banner p {color:var(--muted);font-size:12px;line-height:1.7}
+
+.roadmap-item {
+  display:flex;
+  gap:15px;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+}
+.roadmap-item:last-child {border:0}
+.roadmap-num {
+  flex-shrink:0;
+  width:33px;height:33px;
+  border-radius:11px;
+  background:#8b5cf622;
+  display:grid;
+  place-items:center;
+  color:#c4b5fd;
+  font-weight:800;
+  font-size:12px;
+}
+.roadmap-item h4 {font-size:13px;margin-bottom:5px}
+.roadmap-item p {color:var(--muted);font-size:11px;line-height:1.7}
+
+.detail-layout {display:grid;grid-template-columns:1.3fr .7fr;gap:17px}
+
+.toast {
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  padding:14px 19px;
+  background:#1b2940;
+  border:1px solid #8b5cf666;
+  border-radius:12px;
+  box-shadow:0 10px 40px #0008;
+  color:white;
+  font-size:12px;
+  z-index:100;
+  opacity:0;
+  transform:translateY(15px);
+  pointer-events:none;
+  transition:.3s;
+}
+.toast.show {opacity:1;transform:translateY(0)}
+
+.mobile-menu {display:none}
+
+@media(max-width:1100px) {
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .career-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:760px) {
+  .sidebar {
+    transform:translateX(-100%);
+    transition:.3s;
+    width:260px;
+  }
+  .sidebar.open {transform:translateX(0)}
+  .main {margin:0;width:100%;padding:20px 16px 40px}
+  .mobile-logo {display:flex;align-items:center;gap:9px;font-weight:800;font-family:'Space Grotesk'}
+  .mobile-menu {display:grid}
+  .topbar {margin-bottom:24px}
+  .status {display:none}
+  .hero {padding:25px 20px}
+  .two-col,.detail-layout {grid-template-columns:1fr}
+  .career-grid {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  h1 {font-size:31px}
+}
+
+@media(max-width:390px) {
+  .stats {grid-template-columns:1fr 1fr}
+  .stat {padding:14px}
+  .stat strong {font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+</div>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-icon"><i data-lucide="brain-circuit"></i></div>
+    Career<span>AI.</span>
+  </div>
+
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+    <button data-page="profile"><i data-lucide="user-round"></i> My Profile</button>
+    <button data-page="discover"><i data-lucide="compass"></i> Discover Careers</button>
+    <button data-page="saved"><i data-lucide="bookmark"></i> Saved Careers</button>
+    <button data-page="roadmap"><i data-lucide="route"></i> My Roadmap</button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="nav-label">ACCOUNT</div>
+    <nav class="nav">
+      <button data-page="settings"><i data-lucide="settings"></i> Settings</button>
+    </nav>
+    <div class="profile-mini">
+      <div class="avatar" id="avatar">U</div>
+      <div>
+        <strong id="sideName" style="font-size:12px">Your Profile</strong>
+        <small>Career Explorer</small>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+    <div class="mobile-logo">Career<span style="color:#a78bfa">AI.</span></div>
+    <div class="status"><span class="status-dot"></span> AI Engine Ready</div>
+  </div>
+  <div class="top-right">
+    <button class="icon-btn" id="exportBtn" title="Export your data"><i data-lucide="download"></i></button>
+    <div class="avatar" id="topAvatar">U</div>
+  </div>
+</header>
+
+<!-- DASHBOARD -->
+
+<section class="page active" id="dashboard">
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">YOUR FUTURE STARTS HERE</div>
+    <h1>Build a career that<br><span>defines your future.</span></h1>
+    <p>Discover your potential, explore career opportunities, and create a personalized roadmap to turn your ambitions into achievements.</p>
+    <button class="btn btn-primary" onclick="navigate('profile')">Explore My Potential <i data-lucide="arrow-right"></i></button>
+  </div>
+</div>
+
+<div class="grid stats">
+  <div class="stat">
+    <div class="stat-icon" style="background:#8b5cf622;color:#a78bfa"><i data-lucide="briefcase-business"></i></div>
+    <div class="stat-label">Careers Explored</div>
+    <strong id="exploredCount">0</strong>
+    <small>Career opportunities viewed</small>
+  </div>
+  <div class="stat">
+    <div class="stat-icon" style="background:#06b6d422;color:#22d3ee"><i data-lucide="bookmark-check"></i></div>
+    <div class="stat-label">Saved Careers</div>
+    <strong id="savedCount">0</strong>
+    <small>Your favorite career paths</small>
+  </div>
+  <div class="stat">
+    <div class="stat-icon" style="background:#34d39922;color:#34d399"><i data-lucide="target"></i></div>
+    <div class="stat-label">Top Match</div>
+    <strong id="topMatch">--</strong>
+    <small>Highest compatibility</small>
+  </div>
+  <div class="stat">
+    <div class="stat-icon" style="background:#f472b622;color:#f472b6"><i data-lucide="user-check"></i></div>
+    <div class="stat-label">Profile Status</div>
+    <strong id="profileStatus" style="font-size:19px">New</strong>
+    <small>Personalization progress</small>
+  </div>
+</div>
+
+<div class="grid two-col">
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Career Discovery</h3>
+      <span>Personalized insights</span>
+    </div>
+    <div id="dashboardCareers">
+      <div class="empty">
+        <i data-lucide="sparkles" size="30"></i>
+        <h3>Your journey awaits</h3>
+        <p>Complete your profile to unlock personalized career recommendations.</p>
+        <button class="btn btn-primary" style="margin-top:16px" onclick="navigate('profile')">Build My Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3>Quick Actions</h3>
+      <span>Get started</span>
+    </div>
+    <div class="activity">
+      <div class="activity-icon"><i data-lucide="user-round"></i></div>
+      <div><strong>Complete your profile</strong><small>Tell us about your skills</small></div>
+    </div>
+    <div class="activity">
+      <div class="activity-icon"><i data-lucide="compass"></i></div>
+      <div><strong>Explore careers</strong><small>Find your ideal career path</small></div>
+    </div>
+    <div class="activity">
+      <div class="activity-icon"><i data-lucide="route"></i></div>
+      <div><strong>Build your roadmap</strong><small>Plan your next steps</small></div>
+    </div>
+    <button class="btn btn-secondary" style="width:100%;margin-top:19px" onclick="navigate('discover')">Discover Opportunities <i data-lucide="arrow-up-right"></i></button>
+  </div>
+</div>
+
+</section>
+
+<!-- PROFILE -->
+
+<section class="page" id="profile">
+  <div class="heading">
+    <div class="eyebrow">PERSONALIZATION CENTER</div>
+    <h1>Build your <span>career profile.</span></h1>
+    <p>Your information helps our recommendation engine identify career paths aligned with your interests and abilities.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3><i data-lucide="user-round" style="vertical-align:middle;color:#a78bfa"></i> Personal Information</h3>
+      <span>01 / PROFILE</span>
+    </div>
+
+    <form id="profileForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" placeholder="Enter your name" maxlength="60" required>
+        </div>
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="number" min="13" max="100" placeholder="Your age" required>
+        </div>
+        <div class="field">
+          <label for="education">Education Level</label>
+          <select id="education" name="education" required>
+            <option value="">Select education</option>
+            <option>Matriculation</option>
+            <option>Intermediate</option>
+            <option>Diploma</option>
+            <option>Bachelor's Degree</option>
+            <option>Master's Degree</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="experience">Experience Level</label>
+          <select id="experience" name="experience">
+            <option>Beginner</option>
+            <option>Student</option>
+            <option>Intermediate</option>
+            <option>Experienced</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="goal">Primary Career Goal</label>
+          <select id="goal" name="goal">
+            <option value="employment">Get a Job</option>
+            <option value="freelancing">Become a Freelancer</option>
+            <option value="business">Start a Business</option>
+            <option value="research">Research & Innovation</option>
+            <option value="growth">Professional Growth</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="workstyle">Preferred Work Style</label>
+          <select id="workstyle" name="workstyle">
+            <option value="any">Flexible / Any</option>
+            <option value="remote">Remote Work</option>
+            <option value="office">Office Work</option>
+            <option value="independent">Independent Work</option>
+            <option value="team">Team Collaboration</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field section-gap">
+        <label>What are your interests? (Select multiple)</label>
+        <div class="chips" id="interests">
+          <button type="button" class="chip" data-value="Technology">Technology</button>
+          <button type="button" class="chip" data-value="Programming">Programming</button>
+          <button type="button" class="chip" data-value="Business">Business</button>
+          <button type="button" class="chip" data-value="Design">Design</button>
+          <button type="button" class="chip" data-value="Science">Science</button>
+          <button type="button" class="chip" data-value="Finance">Finance</button>
+          <button type="button" class="chip" data-value="Marketing">Marketing</button>
+          <button type="button" class="chip" data-value="Writing">Writing</button>
+          <button type="button" class="chip" data-value="Education">Education</button>
+          <button type="button" class="chip" data-value="Data">Data Analysis</button>
+          <button type="button" class="chip" data-value="Cybersecurity">Cybersecurity</button>
+          <button type="button" class="chip" data-value="Entrepreneurship">Entrepreneurship</button>
+        </div>
+      </div>
+
+      <div class="field section-gap">
+        <label>What skills do you currently have?</label>
+        <div class="chips" id="skills">
+          <button type="button" class="chip" data-value="HTML">HTML</button>
+          <button type="button" class="chip" data-value="CSS">CSS</button>
+          <button type="button" class="chip" data-value="JavaScript">JavaScript</button>
+          <button type="button" class="chip" data-value="Python">Python</button>
+          <button type="button" class="chip" data-value="Java">Java</button>
+          <button type="button" class="chip" data-value="Communication">Communication</button>
+          <button type="button" class="chip" data-value="Leadership">Leadership</button>
+          <button type="button" class="chip" data-value="Problem Solving">Problem Solving</button>
+          <button type="button" class="chip" data-value="Graphic Design">Graphic Design</button>
+          <button type="button" class="chip" data-value="Excel">Excel</button>
+          <button type="button" class="chip" data-value="Writing">Writing</button>
+          <button type="button" class="chip" data-value="Marketing">Marketing</button>
+        </div>
+      </div>
+
+      <div class="field section-gap">
+        <label for="bio">Tell us more about yourself (optional)</label>
+        <textarea id="bio" maxlength="500" placeholder="Describe your interests, ambitions and what you enjoy learning..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit"><i data-lucide="sparkles"></i> Analyze My Career</button>
+        <button class="btn btn-secondary" type="button" id="clearForm">Clear Form</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- DISCOVER -->
+
+<section class="page" id="discover">
+  <div class="heading">
+    <div class="eyebrow">CAREER INTELLIGENCE</div>
+    <h1>Discover your <span>possibilities.</span></h1>
+    <p>Explore professional paths ranked according to your profile compatibility.</p>
+  </div>
+
+  <div id="discoverBanner"></div>
+  <div class="grid career-grid" id="careerGrid"></div>
+</section>
+
+<!-- SAVED -->
+
+<section class="page" id="saved">
+  <div class="heading">
+    <div class="eyebrow">YOUR COLLECTION</div>
+    <h1>Saved <span>career paths.</span></h1>
+    <p>Your shortlisted opportunities in one place.</p>
+  </div>
+  <div class="grid career-grid" id="savedGrid"></div>
+</section>
+
+<!-- ROADMAP -->
+
+<section class="page" id="roadmap">
+  <div class="heading">
+    <div class="eyebrow">YOUR GROWTH PLAN</div>
+    <h1>Build your <span>roadmap.</span></h1>
+    <p>Turn your career ambitions into manageable learning milestones.</p>
+  </div>
+  <div id="roadmapContent">
+    <div class="empty">
+      <i data-lucide="route" size="30"></i>
+      <h3>No roadmap yet</h3>
+      <p>Analyze your profile and select a career to generate a learning roadmap.</p>
+      <button class="btn btn-primary" style="margin-top:16px" onclick="navigate('discover')">Explore Careers</button>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+  <div class="heading">
+    <div class="eyebrow">PREFERENCES</div>
+    <h1>Application <span>settings.</span></h1>
+    <p>Manage your locally stored information.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h3>Data Management</h3></div>
+    <div class="activity">
+      <div class="activity-icon"><i data-lucide="database"></i></div>
+      <div><strong>Local Storage</strong><small>Your profile and saved careers are stored in this browser.</small></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="settingsExport">Export My Data</button>
+      <button class="btn btn-danger" id="resetAll">Reset All Data</button>
+    </div>
+  </div>
+  <div class="panel section-gap">
+    <h3 style="font-size:15px;margin-bottom:10px">About CareerAI</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.8">CareerAI is a client-side career exploration application. Its recommendation engine uses transparent profile-based matching rules. It does not connect to an external AI service or send your profile to a server.</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:12px">Version 1.0.0 · Built with HTML, CSS & JavaScript</p>
+  </div>
+</section>
+
+<!-- CAREER DETAILS -->
+
+<section class="page" id="details">
+  <button class="btn btn-secondary" onclick="navigate('discover')" style="margin-bottom:20px"><i data-lucide="arrow-left"></i> Back to Careers</button>
+  <div id="detailContent"></div>
+</section>
+
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ==============================
+   CAREER AI - APPLICATION ENGINE
+================================ */
+
+const STORAGE_KEY = "careerAI_pro_v1";
+
+const $ = selector => document.querySelector(selector);
+
+const careerData = [
+ {
+  id:"frontend",
+  name:"Frontend Developer",
+  icon:"code-2",
+  category:"Technology",
+  description:"Build modern, responsive and interactive web applications.",
+  interests:["Technology","Programming","Design"],
+  skills:["HTML","CSS","JavaScript"],
+  goals:["employment","freelancing","business"],
+  roadmap:[
+   ["Master HTML & CSS","Build accessible web pages and responsive layouts."],
+   ["Learn JavaScript","Understand ES6+, DOM, events, arrays and asynchronous JavaScript."],
+   ["Learn a Framework","Explore React and component-based development."],
+   ["Build Projects","Create a portfolio with real-world frontend projects."],
+   ["Professional Development","Practice Git, deployment and technical interviews."]
+  ]
+ },
+ {
+  id:"backend",
+  name:"Backend Developer",
+  icon:"server",
+  category:"Technology",
+  description:"Develop APIs, server-side applications and database systems.",
+  interests:["Technology","Programming","Data"],
+  skills:["JavaScript","Python","Problem Solving"],
+  goals:["employment","freelancing","business"],
+  roadmap:[
+   ["Programming Foundations","Master JavaScript or Python fundamentals."],
+   ["Server Development","Learn Node.js, Express and API architecture."],
+   ["Database Management","Study SQL, MongoDB and data modeling."],
+   ["Authentication & Security","Understand authentication and secure development."],
+   ["Build Backend Projects","Develop APIs and deploy complete applications."]
+  ]
+ },
+ {
+  id:"fullstack",
+  name:"Full Stack Developer",
+  icon:"layers",
+  category:"Technology",
+  description:"Create complete applications combining frontend and backend.",
+  interests:["Technology","Programming","Design"],
+  skills:["HTML","CSS","JavaScript","Python"],
+  goals:["employment","freelancing","business"],
+  roadmap:[
+   ["Frontend Mastery","Master HTML, CSS, JavaScript and a modern framework."],
+   ["Backend Development","Learn servers, APIs and authentication."],
+   ["Database Systems","Work with relational and NoSQL databases."],
+   ["Full Stack Projects","Build complete applications with frontend and backend."],
+   ["Deployment","Learn Git, hosting, testing and production workflows."]
+  ]
+ },
+ {
+  id:"uiux",
+  name:"UI/UX Designer",
+  icon:"palette",
+  category:"Creative",
+  description:"Design beautiful digital experiences centered around user needs.",
+  interests:["Design","Technology","Writing"],
+  skills:["Graphic Design","Communication"],
+  goals:["employment","freelancing","business"],
+  roadmap:[
+   ["Design Fundamentals","Learn color theory, typography and visual hierarchy."],
+   ["UX Research","Understand users, personas and user journeys."],
+   ["Wireframing","Practice wireframes and interactive prototypes."],
+   ["Design Tools","Learn Figma and modern design workflows."],
+   ["Portfolio Development","Publish case studies and complete design projects."]
+  ]
+ },
+ {
+  id:"data",
+  name:"Data Analyst",
+  icon:"chart-no-axes-combined",
+  category:"Data",
+  description:"Turn complex information into meaningful business insights.",
+  interests:["Data","Technology","Finance","Business"],
+  skills:["Excel","Python","Problem Solving"],
+  goals:["employment","business"],
+  roadmap:[
+   ["Excel Foundations","Learn spreadsheets, formulas and data cleaning."],
+   ["SQL","Learn queries, joins and database analysis."],
+   ["Data Visualization","Explore Power BI or Tableau."],
+   ["Python Analytics","Study Pandas and data visualization."],
+   ["Portfolio","Create analytical reports using sample datasets."]
+  ]
+ },
+ {
+  id:"cyber",
+  name:"Cybersecurity Analyst",
+  icon:"shield-check",
+  category:"Security",
+  description:"Help organizations protect systems and digital information.",
+  interests:["Cybersecurity","Technology","Programming"],
+  skills:["Python","Problem Solving"],
+  goals:["employment","research"],
+  roadmap:[
+   ["Computer Fundamentals","Understand operating systems and networking."],
+   ["Networking","Learn TCP/IP, DNS and network concepts."],
+   ["Security Foundations","Study defensive security principles."],
+   ["Practical Learning","Use legal, authorized cybersecurity labs."],
+   ["Professional Growth","Explore security certifications and projects."]
+  ]
+ },
+ {
+  id:"digital",
+  name:"Digital Marketer",
+  icon:"megaphone",
+  category:"Marketing",
+  description:"Grow brands through content, search and digital campaigns.",
+  interests:["Marketing","Business","Writing"],
+  skills:["Communication","Writing","Marketing"],
+  goals:["freelancing","employment","business"],
+  roadmap:[
+   ["Marketing Fundamentals","Understand customer needs and marketing strategy."],
+   ["SEO","Learn keyword research and website optimization."],
+   ["Content Strategy","Create useful content for target audiences."],
+   ["Analytics","Measure campaign performance and engagement."],
+   ["Portfolio","Build campaign examples and case studies."]
+  ]
+ },
+ {
+  id:"entrepreneur",
+  name:"Entrepreneur",
+  icon:"rocket",
+  category:"Business",
+  description:"Identify opportunities and build sustainable businesses.",
+  interests:["Entrepreneurship","Business","Marketing","Finance"],
+  skills:["Leadership","Communication","Marketing"],
+  goals:["business"],
+  roadmap:[
+   ["Problem Identification","Find a real customer problem."],
+   ["Market Research","Understand customers and competitors."],
+   ["Business Model","Develop a sustainable business model."],
+   ["Financial Planning","Learn budgets, costs and revenue."],
+   ["Launch & Improve","Test a small idea and improve using feedback."]
+  ]
+ },
+ {
+  id:"teacher",
+  name:"Educator / Teacher",
+  icon:"graduation-cap",
+  category:"Education",
+  description:"Share knowledge and help others develop valuable skills.",
+  interests:["Education","Writing","Science"],
+  skills:["Communication","Writing","Leadership"],
+  goals:["employment","business"],
+  roadmap:[
+   ["Subject Mastery","Build strong knowledge in your chosen subject."],
+   ["Teaching Methods","Study instructional and learning strategies."],
+   ["Communication","Practice clear and engaging explanations."],
+   ["Teaching Practice","Create lessons and educational materials."],
+   ["Professional Growth","Develop a teaching portfolio."]
+  ]
+ },
+ {
+  id:"finance",
+  name:"Financial Analyst",
+  icon:"wallet",
+  category:"Finance",
+  description:"Analyze financial information to support informed decisions.",
+  interests:["Finance","Business","Data"],
+  skills:["Excel","Problem Solving"],
+  goals:["employment","growth"],
+  roadmap:[
+   ["Finance Fundamentals","Understand accounting and financial statements."],
+   ["Excel","Practice formulas and financial models."],
+   ["Financial Analysis","Learn ratios and forecasting."],
+   ["Data Skills","Explore SQL and visualization."],
+   ["Portfolio","Build sample financial analysis reports."]
+  ]
+ },
+ {
+  id:"python",
+  name:"Python Developer",
+  icon:"terminal",
+  category:"Technology",
+  description:"Build automation tools, applications and software with Python.",
+  interests:["Programming","Technology","Data"],
+  skills:["Python","Problem Solving"],
+  goals:["employment","freelancing","business"],
+  roadmap:[
+   ["Python Fundamentals","Master variables, functions, loops and data structures."],
+   ["Object Oriented Programming","Learn classes and software design."],
+   ["Libraries","Explore useful Python libraries."],
+   ["Projects","Build automation and application projects."],
+   ["Professional Skills","Learn Git, testing and deployment."]
+  ]
+ },
+ {
+  id:"scientist",
+  name:"Research Scientist",
+  icon:"flask-conical",
+  category:"Research",
+  description:"Investigate questions through experiments and evidence.",
+  interests:["Science","Data","Technology"],
+  skills:["Problem Solving","Python"],
+  goals:["research","growth"],
+  roadmap:[
+   ["Scientific Foundations","Study your chosen scientific discipline."],
+   ["Research Methods","Learn experimental design and evidence evaluation."],
+   ["Data Analysis","Practice statistics and analytical tools."],
+   ["Research Projects","Participate in supervised research activities."],
+   ["Advanced Education","Explore relevant university pathways."]
+  ]
+ }
+];
+
+/* ==============================
+   STATE AND LOCAL STORAGE
+================================ */
+
+const defaultState = {
+ profile:null,
+ saved:[],
+ explored:[],
+ selectedCareer:null
+};
+
+let state = loadState();
+let currentPage = "dashboard";
+
+function loadState() {
+ try {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if(!stored) return {...defaultState};
+  const parsed = JSON.parse(stored);
+  return {
+   ...defaultState,
+   ...parsed,
+   saved:Array.isArray(parsed.saved)?parsed.saved:[],
+   explored:Array.isArray(parsed.explored)?parsed.explored:[]
+  };
+ } catch(error) {
+  console.error("Storage error:",error);
+  return {...defaultState};
+ }
+}
+
+function saveState() {
+ try {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  return true;
+ } catch(error) {
+  showToast("Unable to save. Check browser storage.");
+  console.error(error);
+  return false;
+ }
+}
+
+/* ==============================
+   UTILITIES
+================================ */
+
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g,char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[char]));
+}
+
+function showToast(message) {
+ const toast=$("#toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+ clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>toast.classList.remove("show"),2600);
+}
+
+function getCareer(id) {
+ return careerData.find(c=>c.id===id);
+}
+
+function getSelected(container) {
+ return [...document.querySelectorAll(`#${container} .chip.selected`)]
+  .map(chip=>chip.dataset.value);
+}
+
+function scoreCareer(career,profile) {
+ let score=0;
+
+ const interestMatches=career.interests.filter(item=>
+  profile.interests.includes(item)
+ ).length;
+
+ const skillMatches=career.skills.filter(item=>
+  profile.skills.includes(item)
+ ).length;
+
+ const interestPoints=Math.min(45,interestMatches*15);
+ const skillPoints=Math.min(35,skillMatches*17.5);
+ const goalPoints=career.goals.includes(profile.goal)?15:0;
+ const experiencePoints=profile.experience==="Experienced"?5:2;
+
+ score=interestPoints+skillPoints+goalPoints+experiencePoints;
+
+ return Math.min(99,Math.round(score));
+}
+
+function getRankedCareers() {
+ if(!state.profile) return [];
+
+ return careerData.map(career=>({
+  ...career,
+  score:scoreCareer(career,state.profile)
+ })).sort((a,b)=>b.score-a.score);
+}
+
+/* ==============================
+   NAVIGATION
+================================ */
+
+function navigate(page) {
+ if(!$("#"+page)) return;
+
+ currentPage=page;
+
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("#"+page).classList.add("active");
+
+ document.querySelectorAll(".nav button").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.page===page);
+ });
+
+ $("#sidebar").classList.remove("open");
+
+ if(page==="dashboard") renderDashboard();
+ if(page==="discover") renderDiscover();
+ if(page==="saved") renderSaved();
+ if(page==="roadmap") renderRoadmap();
+ if(page==="profile") fillProfile();
+
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>navigate(btn.dataset.page));
+});
+
+$("#menuBtn").addEventListener("click",()=>{
+ $("#sidebar").classList.toggle("open");
+});
+
+/* ==============================
+   PROFILE FORM
+================================ */
+
+document.querySelectorAll(".chips").forEach(container=>{
+ container.addEventListener("click",event=>{
+  const chip=event.target.closest(".chip");
+  if(!chip) return;
+  chip.classList.toggle("selected");
+ });
+});
+
+function fillProfile() {
+ if(!state.profile) return;
+
+ const p=state.profile;
+
+ ["name","age","education","experience","goal","workstyle","bio"].forEach(key=>{
+  if($( "#"+key )) $("#"+key).value=p[key] ?? "";
+ });
+
+ ["interests","skills"].forEach(key=>{
+  document.querySelectorAll(`#${key} .chip`).forEach(chip=>{
+   chip.classList.toggle("selected",p[key].includes(chip.dataset.value));
+  });
+ });
+}
+
+$("#profileForm").addEventListener("submit",event=>{
+ event.preventDefault();
+
+ const interests=getSelected("interests");
+ const skills=getSelected("skills");
+
+ if(!interests.length) {
+  showToast("Please select at least one interest.");
+  return;
+ }
+
+ if(!skills.length) {
+  showToast("Please select at least one skill.");
+  return;
+ }
+
+ const age=Number($("#age").value);
+
+ if(!Number.isInteger(age)||age<13||age>100) {
+  showToast("Please enter a valid age.");
+  return;
+ }
+
+ state.profile={
+  name:$("#name").value.trim(),
+  age,
+  education:$("#education").value,
+  experience:$("#experience").value,
+  goal:$("#goal").value,
+  workstyle:$("#workstyle").value,
+  interests,
+  skills,
+  bio:$("#bio").value.trim()
+ };
+
+ if(!state.profile.name) {
+  showToast("Please enter your name.");
+  return;
+ }
+
+ if(!saveState()) return;
+
+ renderDashboard();
+ renderDiscover();
+
+ showToast("Your career profile has been analyzed!");
+ navigate("discover");
+});
+
+$("#clearForm").addEventListener("click",()=>{
+ $("#profileForm").reset();
+ document.querySelectorAll(".chip.selected").forEach(c=>c.classList.remove("selected"));
+});
+
+/* ==============================
+   CAREER CARD COMPONENT
+================================ */
+
+function careerCard(career) {
+ const isSaved=state.saved.includes(career.id);
+
+ return `
+ <article class="career-card">
+  <div class="career-icon"><i data-lucide="${escapeHTML(career.icon)}"></i></div>
+  <div class="eyebrow">${escapeHTML(career.category)}</div>
+  <h3>${escapeHTML(career.name)}</h3>
+  <p>${escapeHTML(career.description)}</p>
+
+  <div class="match">
+   <div class="match-number">${career.score}%</div>
+   <div class="match-info">
+    <small>PROFILE COMPATIBILITY</small>
+    <div class="progress-track">
+     <div class="progress-fill" style="width:${career.score}%"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="card-footer">
+   <button class="text-btn" onclick="openCareer('${career.id}')">Explore Career →</button>
+   <button class="icon-btn" style="width:33px;height:33px" onclick="toggleSave('${career.id}')" aria-label="${isSaved?'Remove saved career':'Save career'}">
+    <i data-lucide="${isSaved?'bookmark-check':'bookmark'}"></i>
+   </button>
+  </div>
+ </article>`;
+}
+
+/* ==============================
+   DASHBOARD
+================================ */
+
+function renderDashboard() {
+ const p=state.profile;
+ const ranked=getRankedCareers();
+
+ $("#sideName").textContent=p?.name||"Your Profile";
+ $("#avatar").textContent=p?.name?.charAt(0).toUpperCase()||"U";
+ $("#topAvatar").textContent=p?.name?.charAt(0).toUpperCase()||"U";
+
+ $("#exploredCount").textContent=state.explored.length;
+ $("#savedCount").textContent=state.saved.length;
+ $("#topMatch").textContent=p?`${ranked[0]?.score||0}%`:"--";
+ $("#profileStatus").textContent=p?"Active":"New";
+
+ if(!p) {
+  $("#dashboardCareers").innerHTML=`
+   <div class="empty">
+    <i data-lucide="sparkles" size="30"></i>
+    <h3>Your journey awaits</h3>
+    <p>Complete your profile to unlock personalized career recommendations.</p>
+    <button class="btn btn-primary" style="margin-top:16px" onclick="navigate('profile')">Build My Profile</button>
+   </div>`;
+ } else {
+  $("#dashboardCareers").innerHTML=ranked.slice(0,2).map(career=>`
+   <div class="activity">
+    <div class="activity-icon"><i data-lucide="${escapeHTML(career.icon)}"></i></div>
+    <div style="flex:1">
+     <strong>${escapeHTML(career.name)}</strong>
+     <small>${career.score}% compatibility</small>
+    </div>
+    <button class="text-btn" onclick="openCareer('${career.id}')">View</button>
+   </div>
+  `).join("");
+ }
+
+ lucide.createIcons();
+}
+
+/* ==============================
+   DISCOVER CAREERS
+================================ */
+
+function renderDiscover() {
+ if(!state.profile) {
+  $("#discoverBanner").innerHTML=`
+   <div class="empty">
+    <h3>Profile required</h3>
+    <p>Complete your profile to unlock personalized recommendations.</p>
+    <button class="btn btn-primary" style="margin-top:15px" onclick="navigate('profile')">Complete Profile</button>
+   </div>`;
+  $("#careerGrid").innerHTML="";
+  return;
+ }
+
+ const ranked=getRankedCareers();
+
+ $("#discoverBanner").innerHTML=`
+  <div class="result-banner">
+   <div class="eyebrow">ANALYSIS COMPLETE</div>
+   <h2>Welcome, ${escapeHTML(state.profile.name)}!</h2>
+   <p>We evaluated ${careerData.length} career paths using your selected interests, skills and goals. Here are your strongest matches.</p>
+  </div>`;
+
+ $("#careerGrid").innerHTML=ranked.map(career=>careerCard(career)).join("");
+
+ lucide.createIcons();
+}
+
+/* ==============================
+   SAVE CAREERS
+================================ */
+
+function toggleSave(id) {
+ if(state.saved.includes(id)) {
+  state.saved=state.saved.filter(item=>item!==id);
+  showToast("Career removed from saved list.");
+ } else {
+  state.saved.push(id);
+  showToast("Career saved successfully!");
+ }
+
+ saveState();
+ renderDashboard();
+ renderDiscover();
+ renderSaved();
+}
+
+function renderSaved() {
+ const careers=state.saved.map(id=>careerData.find(c=>c.id===id)).filter(Boolean);
+
+ if(!careers.length) {
+  $("#savedGrid").innerHTML=`
+   <div class="empty" style="grid-column:1/-1">
+    <i data-lucide="bookmark" size="32"></i>
+    <h3>No saved careers yet</h3>
+    <p>Explore available careers and save your favorites.</p>
+    <button class="btn btn-primary" style="margin-top:15px" onclick="navigate('discover')">Explore Careers</button>
+   </div>`;
+ } else {
+  $("#savedGrid").innerHTML=careers.map(career=>{
+   const scored={...career,score:state.profile?scoreCareer(career,state.profile):0};
+   return careerCard(scored);
+  }).join("");
+ }
+
+ lucide.createIcons();
+}
+
+/* ==============================
+   CAREER DETAILS
+================================ */
+
+function openCareer(id) {
+ const career=getCareer(id);
+ if(!career) return;
+
+ if(!state.explored.includes(id)) {
+  state.explored.push(id);
+  saveState();
+ }
+
+ const score=state.profile?scoreCareer(career,state.profile):0;
+
+ state.selectedCareer=id;
+ saveState();
+
+ const matched=state.profile
+  ?career.skills.filter(s=>state.profile.skills.includes(s))
+  :[];
+
+ const missing=state.profile
+  ?career.skills.filter(s=>!state.profile.skills.includes(s))
+  :career.skills;
+
+ $("#detailContent").innerHTML=`
+  <div class="result-banner">
+   <div class="career-icon"><i data-lucide="${escapeHTML(career.icon)}"></i></div>
+   <div class="eyebrow">${escapeHTML(career.category)} CAREER</div>
+   <h1>${escapeHTML(career.name)}</h1>
+   <p>${escapeHTML(career.description)}</p>
+   <div class="match">
+    <div class="match-number">${score}%</div>
+    <div class="match-info">
+     <small>YOUR PROFILE MATCH</small>
+     <div class="progress-track"><div class="progress-fill" style="width:${score}%"></div></div>
+    </div>
+   </div>
+   <div class="actions">
+    <button class="btn btn-primary" onclick="selectRoadmap('${career.id}')"><i data-lucide="route"></i> Generate Roadmap</button>
+    <button class="btn btn-secondary" onclick="toggleSave('${career.id}')"><i data-lucide="bookmark"></i> ${state.saved.includes(id)?"Unsave Career":"Save Career"}</button>
+   </div>
+  </div>
+
+  <div class="detail-layout">
+   <div class="panel">
+    <div class="panel-head"><h3>Career Development Roadmap</h3><span>5 STAGES</span></div>
+    ${career.roadmap.map((item,index)=>`
+     <div class="roadmap-item">
+      <div class="roadmap-num">${index+1}</div>
+      <div><h4>${escapeHTML(item[0])}</h4><p>${escapeHTML(item[1])}</p></div>
+     </div>
+    `).join("")}
+   </div>
+
+   <div class="panel">
+    <div class="panel-head"><h3>Skill Assessment</h3></div>
+    <div style="margin-bottom:20px">
+     <div class="eyebrow" style="color:#34d399">MATCHED SKILLS</div>
+     ${matched.length?matched.map(s=>`<div class="activity"><div class="activity-icon" style="color:#34d399;background:#34d39918"><i data-lucide="check"></i></div><strong>${escapeHTML(s)}</strong></div>`).join(""):'<p style="color:var(--muted);font-size:12px">No direct skill matches yet.</p>'}
+    </div>
+    <div class="eyebrow">SKILLS TO DEVELOP</div>
+    ${missing.map(s=>`<div class="activity"><div class="activity-icon"><i data-lucide="book-open"></i></div><strong>${escapeHTML(s)}</strong></div>`).join("")}
+   </div>
+  </div>`;
+
+ navigate("details");
+ lucide.createIcons();
+ renderDashboard();
+}
+
+function selectRoadmap(id) {
+ state.selectedCareer=id;
+ saveState();
+ navigate("roadmap");
+}
+
+/* ==============================
+   PERSONAL ROADMAP
+================================ */
+
+function renderRoadmap() {
+ const id=state.selectedCareer;
+ const career=getCareer(id);
+
+ if(!career) return;
+
+ const completed=JSON.parse(localStorage.getItem(STORAGE_KEY+"_progress")||"[]");
+ const tasks=career.roadmap;
+
+ const count=tasks.filter((_,i)=>completed.includes(id+"-"+i)).length;
+ const percent=Math.round(count/tasks.length*100);
+
+ $("#roadmapContent").innerHTML=`
+  <div class="result-banner">
+   <div class="eyebrow">PERSONAL DEVELOPMENT PLAN</div>
+   <h2>${escapeHTML(career.name)}</h2>
+   <p>Complete each milestone and track your learning progress.</p>
+   <div style="display:flex;justify-content:space-between;margin:19px 0 9px;font-size:11px">
+    <strong>Overall Progress</strong><strong>${percent}%</strong>
+   </div>
+   <div class="progress-track" style="height:10px">
+    <div class="progress-fill" style="width:${percent}%"></div>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h3>Learning Milestones</h3><span>${count}/${tasks.length} COMPLETED</span></div>
+   ${tasks.map((task,i)=>{
+    const done=completed.includes(id+"-"+i);
+    return `
+     <div class="roadmap-item">
+      <div class="roadmap-num" style="${done?'background:#34d39922;color:#34d399':''}">
+       ${done?'✓':i+1}
+      </div>
+      <div style="flex:1">
+       <h4 style="${done?'color:#34d399':''}">${escapeHTML(task[0])}</h4>
+       <p>${escapeHTML(task[1])}</p>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10px">
+       <input type="checkbox" ${done?'checked':''} onchange="toggleProgress('${id}',${i},this.checked)" aria-label="Mark ${escapeHTML(task[0])} complete">
+       Done
+      </label>
+     </div>`;
+   }).join("")}
+  </div>`;
+
+ lucide.createIcons();
+}
+
+function toggleProgress(id,index,checked) {
+ let progress=JSON.parse(localStorage.getItem(STORAGE_KEY+"_progress")||"[]");
+ const key=id+"-"+index;
+
+ if(checked&&!progress.includes(key)) progress.push(key);
+ if(!checked) progress=progress.filter(item=>item!==key);
+
+ localStorage.setItem(STORAGE_KEY+"_progress",JSON.stringify(progress));
+ renderRoadmap();
+ showToast("Learning progress updated!");
+}
+
+/* ==============================
+   EXPORT DATA
+================================ */
+
+function exportData() {
+ const data={
+  application:"CareerAI",
+  exportedAt:new Date().toISOString(),
+  profile:state.profile,
+  savedCareers:state.saved,
+  exploredCareers:state.explored,
+  selectedCareer:state.selectedCareer,
+  roadmapProgress:JSON.parse(localStorage.getItem(STORAGE_KEY+"_progress")||"[]")
+ };
+
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+
+ link.href=url;
+ link.download="careerai-profile.json";
+ link.click();
+
+ URL.revokeObjectURL(url);
+ showToast("Your data export has started.");
+}
+
+$("#exportBtn").addEventListener("click",exportData);
+$("#settingsExport").addEventListener("click",exportData);
+
+/* ==============================
+   RESET APPLICATION
+================================ */
+
+$("#resetAll").addEventListener("click",()=>{
+ const confirmed=confirm("Are you sure? This will permanently clear your CareerAI profile, saved careers and progress from this browser.");
+
+ if(!confirmed) return;
+
+ localStorage.removeItem(STORAGE_KEY);
+ localStorage.removeItem(STORAGE_KEY+"_progress");
+
+ state={...defaultState};
+
+ $("#profileForm").reset();
+ document.querySelectorAll(".chip.selected").forEach(c=>c.classList.remove("selected"));
+
+ renderDashboard();
+ showToast("Application data has been reset.");
+ navigate("dashboard");
+});
+
+/* ==============================
+   INITIALIZE APPLICATION
+================================ */
+
+function initialize() {
+ fillProfile();
+ renderDashboard();
+ renderDiscover();
+ renderSaved();
+ renderRoadmap();
+ lucide.createIcons();
+}
+
+initialize();
+
+</script>
+</body>
+</html>
